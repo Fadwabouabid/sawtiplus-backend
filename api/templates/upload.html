@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Transcription Audio</title>
+</head>
+<body>
+
+<h1>Transcription Whisper</h1>
+<form method="post" action="/api/transcribe/whisper/" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="audio" accept="audio/*" required>
+    <button type="submit">Transcrire avec Whisper</button>
+</form>
+
+<hr>
+
+<h1>Transcription Vosk</h1>
+<form method="post" action="/api/transcribe/vosk/" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="audio" accept="audio/*" required>
+    <button type="submit">Transcrire avec Vosk</button>
+</form>
+
+</body>
+</html>

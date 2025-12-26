@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tester MultiTaskBERT</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h3 class="text-center">🧠 Tester MultiTaskBERT</h3>
+
+        <textarea id="inputText" class="form-control mt-3" rows="4"
+                  placeholder="اكتب جملة هنا..."></textarea>
+
+        <button onclick="sendRequest(event)" class="btn btn-primary mt-3 w-100">
+            Analyser
+        </button>
+
+        <div id="result-box" class="alert alert-info mt-4" style="display:none;">
+            <p><strong>Thème :</strong> <span id="theme"></span></p>
+            <p><strong>Auteur :</strong> <span id="author"></span></p>
+            <p><strong>Sentiment :</strong> <span id="sentiment"></span></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function sendRequest(event) {
+        event.preventDefault();
+
+        const text = document.getElementById("inputText").value;
+
+        fetch("/api/predict/multitask/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ text: text })
+        })
+        .then(res => res.json())
+        .then(data => {
+
+            if (data.error) {
+                alert("Erreur API : " + data.error);
+                return;
+            }
+
+            document.getElementById("theme").textContent = data.result.theme;
+            document.getElementById("author").textContent = data.result.author;
+            document.getElementById("sentiment").textContent = data.result.sentiment;
+
+            document.getElementById("result-box").style.display = "block";
+        })
+        .catch(err => {
+            alert("Erreur réseau : " + err);
+        });
+    }
+</script>
+
+</body>
+</html>

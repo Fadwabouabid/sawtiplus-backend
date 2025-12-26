@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Démo Analyse Sémantique</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #fafafa;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            font-size: 15px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        pre {
+            background: #eee;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+        .container {
+            width: 60%;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Analyse Sémantique — Démo</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <textarea name="text" placeholder="Écris ton texte ici..."></textarea>
+        <button type="submit">Analyser</button>
+    </form>
+
+    {% if result %}
+        <h2>Résultat :</h2>
+
+        {% if result.summary %}
+            <h3>Résumé :</h3>
+            <pre>{{ result.summary }}</pre>
+
+            <h3>Thèmes :</h3>
+            <pre>{{ result.topics }}</pre>
+
+            <h3>Points clés :</h3>
+            <pre>{{ result.key_points }}</pre>
+
+            <h3>Actions :</h3>
+            <pre>{{ result.actions }}</pre>
+
+            <h3>Décisions :</h3>
+            <pre>{{ result.decisions }}</pre>
+
+            <h3>Sentiment :</h3>
+            <pre>{{ result.sentiment }}</pre>
+
+        {% else %}
+            <!-- Si ce n’est pas du JSON structuré -->
+            <pre>{{ result }}</pre>
+        {% endif %}
+    {% endif %}
+
+</div>
+</body>
+</html>

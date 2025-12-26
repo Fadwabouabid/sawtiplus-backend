@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Résumé de texte - Qwen</title>
+</head>
+<body>
+
+<h2>📝 Résumer un texte avec Qwen 2.5</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <textarea name="text" rows="8" cols="80" placeholder="Écrivez votre texte ici..."></textarea>
+    <br><br>
+    <button type="submit">Résumer</button>
+</form>
+
+{% if summary %}
+<hr>
+<h3>🔹 Résumé :</h3>
+<p>{{ summary }}</p>
+{% endif %}
+
+</body>
+</html>
